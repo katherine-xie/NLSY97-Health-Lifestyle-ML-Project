@@ -1,6 +1,7 @@
 """Artifact round-trip and prediction API contract tests."""
 
 from pathlib import Path
+from unittest import result
 
 from fastapi.testclient import TestClient
 
@@ -40,7 +41,6 @@ def test_api_reports_identity_and_validates_feature_count(tmp_path: Path) -> Non
     dataset, result, directory = trained_bundle(tmp_path)
     client = TestClient(create_app(directory))
     row = dataset.observations.loc[0, result.feature_names].tolist()
-
     assert client.get("/health").json()["status"] == "ok"
     response = client.post("/predict", json={"rows": [row]})
     assert response.status_code == 200
