@@ -39,7 +39,7 @@ def test_artifact_round_trip_preserves_predictions(tmp_path: Path) -> None:
 def test_api_reports_identity_and_validates_feature_count(tmp_path: Path) -> None:
     dataset, result, directory = trained_bundle(tmp_path)
     client = TestClient(create_app(directory))
-    row = dataset.observations.loc[0, result.feature_names].tolist()
+    row = dataset.observations.loc[0, list(result.feature_names)].tolist()
     assert client.get("/health").json()["status"] == "ok"
     response = client.post("/predict", json={"rows": [row]})
     assert response.status_code == 200
