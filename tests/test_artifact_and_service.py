@@ -1,7 +1,6 @@
 """Artifact round-trip and prediction API contract tests."""
 
 from pathlib import Path
-from unittest import result
 
 from fastapi.testclient import TestClient
 
