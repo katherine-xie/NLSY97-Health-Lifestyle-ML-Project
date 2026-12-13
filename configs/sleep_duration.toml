@@ -1,0 +1,33 @@
+[project]
+name = "Lifestyle and Sleep Duration Using NLSY97"
+intended_user = "Students and researchers exploring lifestyle associations with sleep duration"
+
+[dataset]
+adapter = "csv"
+name = "Expanded NLSY97 Lifestyle and Occupation Dataset"
+source = "NLSY97, U.S. Bureau of Labor Statistics; NLS Investigator extracts dated 2026-11-14 and 2026-11-30"
+license = "NLSY97 public-use data; follow official NLS access, citation, and redistribution guidance"
+path = "data/local/nlsy97_renamed_lifestyle_additions.csv"
+observation_unit = "One original NLSY97 cohort member (one row per respondent)"
+identifier = "respondent_id"
+
+# Raw lifestyle features before preprocessing
+feature_columns = [
+    "computer_use_category_2015",
+    "tv_viewing_category_2015",
+    "vigorous_activity_status_2015",
+    "moderate_activity_status_2015",
+    "fruit_frequency_category_2015",
+    "vegetable_frequency_category_2015",
+    "fast_food_frequency_2015",
+    "fast_food_frequency_unit_2015",
+]
+
+[tasks.regression]
+name = "Estimate typical weeknight sleep duration from lifestyle variables"
+target = "sleep_hours_weeknight_2015"
+metric = "mean_absolute_error"
+
+[split]
+random_state = 438
+test_fraction = 0.20

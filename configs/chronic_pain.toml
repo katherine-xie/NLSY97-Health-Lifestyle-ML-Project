@@ -1,0 +1,54 @@
+[project]
+name = "Physical Activity and Chronic Pain Prediction Using NLSY97"
+intended_user = "Students and researchers exploring whether general health and physical activity can predict later self-reported chronic pain"
+
+[dataset]
+adapter = "csv"
+name = "NLSY97 Physical Activity and Chronic Pain Subset"
+source = "National Longitudinal Survey of Youth 1997 (NLSY97), U.S. Bureau of Labor Statistics; custom extract downloaded using the NLS Investigator tool on 2026-11-14"
+license = "NLSY97 public-use data; follow official NLS access, citation, and redistribution guidance"
+path = "data/local/nlsy97_renamed_physical_activity_chronic_pain.csv"
+observation_unit = "One original NLSY97 cohort member (one row per respondent)"
+identifier = "respondent_id"
+
+# 19 predictors from the 2015-2016 baseline round
+feature_columns = [
+
+    # Health and demographics
+    "age_at_interview_2015",
+    "self_rated_health_2015",
+    "health_limits_kind_of_work_2015",
+    "health_limits_amount_of_work_2015",
+
+    # Vigorous physical activity
+    "vigorous_activity_status_2015",
+    "vigorous_activity_frequency_2015",
+    "vigorous_activity_frequency_unit_2015",
+    "vigorous_activity_duration_2015",
+    "vigorous_activity_duration_unit_2015",
+
+    # Light/moderate physical activity
+    "moderate_activity_status_2015",
+    "moderate_activity_frequency_2015",
+    "moderate_activity_frequency_unit_2015",
+    "moderate_activity_duration_2015",
+    "moderate_activity_duration_unit_2015",
+
+    # Muscle-strengthening physical activity
+    "strength_activity_status_2015",
+    "strength_activity_frequency_2015",
+    "strength_activity_frequency_unit_2015",
+    "strength_activity_duration_2015",
+    "strength_activity_duration_unit_2015",
+]
+
+# Primary task: predict the later binary self-reported pain response
+[tasks.classification]
+name = "Predict 2019-Round Self-Reported Chronic Pain from 2015-Round Health and Physical Activity Information"
+target = "chronic_pain_30d_2019"
+positive_event = "1 means the respondent reported chronic pain during the preceding 30 days"
+metric = "balanced_accuracy"
+
+[split]
+random_state = 438
+test_fraction = 0.25
