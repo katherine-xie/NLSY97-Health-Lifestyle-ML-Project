@@ -1,0 +1,32 @@
+[project]
+name = "Occupational and Lifestyle Patterns Using NLSY97"
+intended_user = "Students and researchers studying occupational lifestyle patterns"
+
+[dataset]
+adapter = "csv"
+name = "Expanded NLSY97 Lifestyle and Occupation Dataset"
+source = "NLSY97, Bureau of Labor Statistics; extracts from November 14 and 30, 2026"
+license = "NLSY97 public-use data; follow official access and redistribution guidance"
+path = "data/local/nlsy97_renamed_lifestyle_additions.csv"
+observation_unit = "One original NLSY97 respondent"
+identifier = "respondent_id"
+
+feature_columns = [
+    "computer_use_category_2015",
+    "tv_viewing_category_2015",
+    "vigorous_activity_status_2015",
+    "moderate_activity_status_2015",
+    "sleep_hours_weeknight_2015",
+    "fruit_frequency_category_2015",
+    "vegetable_frequency_category_2015",
+    "fast_food_frequency_2015",
+    "fast_food_frequency_unit_2015",
+]
+
+[tasks.unsupervised]
+name = "Explore occupational lifestyle patterns"
+metric = "silhouette"
+
+[split]
+random_state = 438
+test_fraction = 0.20
