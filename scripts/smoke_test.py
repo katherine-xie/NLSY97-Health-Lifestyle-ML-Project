@@ -28,7 +28,7 @@ def main() -> None:
         save_bundle(result, dataset, config, directory)
         client = TestClient(create_app(directory))
         assert client.get("/health").status_code == 200
-        row = dataset.observations.loc[0, result.feature_names].tolist()
+        row = dataset.observations.loc[0, list(result.feature_names)].tolist()
         response = client.post("/predict", json={"rows": [row]})
         response.raise_for_status()
         assert len(response.json()["predictions"]) == 1
