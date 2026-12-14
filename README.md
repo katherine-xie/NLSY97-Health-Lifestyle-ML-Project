@@ -43,7 +43,6 @@ Note that these findings are exploratory only and do not establish causation or 
 ```text
 .
 ├── .github/           # CI workflows and collaboration templates
-├── artifacts/         # Generated model artifacts
 ├── configs/           # Dataset and task configurations
 ├── data/              # Data access instructions and synthetic fixtures
 ├── docs/              # Dataset cards and project documentation
@@ -59,10 +58,6 @@ Note that these findings are exploratory only and do not establish causation or 
 ├── pyproject.toml     # Package configuration and dependencies
 └── uv.lock            # Locked dependency versions
 ```
-
-Reference deployment and experiment infrastructure from the
-original course template is retained for software verification.
-It is separate from the three scientific investigations.
 
 ## Installation and Environment Setup
 

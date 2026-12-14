@@ -40,7 +40,6 @@ def test_sensitive_and_generated_paths_are_ignored() -> None:
         ".env",
         ".venv/",
         "data/local/*",
-        "artifacts/*",
         "__pycache__/",
         ".ipynb_checkpoints/",
     ):

@@ -13,13 +13,11 @@ Specific references are included in the individual notebooks.
 
 ## Inherited Components
 
-The following components were inherited or adapted from the
-original course template:
+The following components were inherited from the original course template:
 
 - Package structure and algorithm registry
 - Configuration and data-loading interfaces
-- Evaluation and experiment utilities
-- Reference deployment and monitoring infrastructure
+- Evaluation utilities
 - GitHub workflows and collaboration templates
 
 ## Student Contributions
