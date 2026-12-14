@@ -1,22 +1,55 @@
-# Course package provenance
+# Course Package Provenance
 
-## Reviewed dependency
+## Original Course Materials
 
-- Release tag: `TO BE RECORDED`
-- Git commit: `TO BE RECORDED`
-- Lockfile revision: `TO BE RECORDED`
+This project builds upon the Data Science and Machine Learning
+Project Template developed by Professor Randy Davila for
+CMOR 438 / INDE 577 at Rice University, Fall 2026.
 
-## Shared components used
+Additional mathematical and instructional references are drawn
+from the [course materials](https://github.com/RandyRDavila/Data-Science-Machine-Learning-Fall-2026).
 
-List every course algorithm, metric, preprocessing component, experiment
-interface, and monitoring schema used by the product.
+Specific references are included in the individual notebooks.
 
-## Local extensions
+## Inherited Components
 
-Identify project-specific adapters or algorithms and explain why each belongs
-in this repository rather than the shared course platform.
+The following components were inherited from the original course template:
 
-## Reproducibility statement
+- Package structure and algorithm registry
+- Configuration and data-loading interfaces
+- Evaluation utilities
+- GitHub workflows and collaboration templates
 
-State the clean-environment installation and verification commands that prove
-the resolved package version and commit.
+## Student Contributions
+
+Project-specific contributions include:
+
+- 11 machine learning algorithm implementations
+- Unit tests for the implemented algorithms
+- NLSY97 data preparation and integration scripts
+- Synthetic data fixtures and integration tests
+- Three scientific case-study notebooks
+- Project-specific configurations and documentation
+- Repository cleanup and reproducibility improvements
+
+The core mathematical behavior of the student algorithms
+is implemented using NumPy.
+
+## Reproducibility
+
+Project dependencies are declared in `pyproject.toml`
+and locked in `uv.lock`.
+
+The environment and package can be verified using:
+
+```bash
+uv sync --locked
+uv run ruff check src tests scripts
+uv run pytest -q
+uv build
+```
+
+## Licensing
+
+The original course template's MIT license and copyright
+notice are preserved in the repository's `LICENSE` file.

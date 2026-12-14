@@ -1,4 +1,4 @@
-# Dataset Card — Original NLSY97 Physical Activity and Chronic Dataset Used for Notebook 01 and Notebook 03
+# Dataset Card — Original NLSY97 Physical Activity and Chronic Pain Dataset
 
 ## Identity and Provenance
 
@@ -23,11 +23,11 @@ The exact raw NLSY97 data extract used for this card (Local file name: `nlsy97_r
 - **What does one row represent?** One original NLSY97 cohort member
 - **What population or process produced the rows?**
 
-    NLSY97 is a longitudinal U.S. survey of people born between 1980–1984 and living in the United States at its initial sampling in 1997. It contains 6,748 cross-sectional participants and an additional 2,236 participants that oversamples Black and Hispanic/Latino youth for a total of 8,984 respondants. Interviews were conducted annually from 1997 to 2011 and biennially since then. 
+    NLSY97 is a longitudinal U.S. survey of people born between 1980–1984 and living in the United States at its initial sampling in 1997. It contains 6,748 cross-sectional participants and an additional 2,236 participants that oversamples Black and Hispanic/Latino youth for a total of 8,984 respondents. Interviews were conducted annually from 1997 to 2011 and biennially since then. 
 
 - **Which units repeat, interact, or depend on one another?** 
     
-    Each respondant in the dataset has a unique `respondent_id` across all survey rounds. No respondent ID repeats within the current file.
+    Each respondent in the dataset has a unique `respondent_id` across all survey rounds. No respondent ID repeats within the current file.
 
 - **Which time, site, batch, subject, or spatial boundaries matter?**
 
@@ -35,7 +35,7 @@ The exact raw NLSY97 data extract used for this card (Local file name: `nlsy97_r
 
 ## Schema and Measurement
 
-The local CSV has a total of 23 integer-valued columns and 8,984 rows. 19 columns are predictor variables, two columns are the interview years, `respondant_id` serves as the identifier column, and `chronic_pain_30d_2019` is the classification target. The column names here refer to the renamed CSV, not the original NLSY97 reference numbers.
+The local CSV has a total of 23 integer-valued columns and 8,984 rows. 19 columns are predictor variables, two columns are the interview years, `respondent_id` serves as the identifier column, and `chronic_pain_30d_2019` is the classification target. The column names here refer to the renamed CSV, not the original NLSY97 reference numbers.
 
 ### 1. Respondent and Interview Information
 
@@ -136,7 +136,7 @@ To prevent data leakage:
 - **Files on GitHub:** Dataset documentation, configuration files, processing scripts, tests, and synthetic sample data may be committed.
 - **Local data:** The NLSY97 CSV remains in `data/local/` and is excluded from Git. Respondent-level data and sensitive information should not be committed.
 - **Credentials:** No credentials are needed to access the existing local CSV.
-- **CI testing:** A synthetic, "test" dataset will be created in `data/fixtures/` to test data loading, validation, and preprocessing without accessing real respondent records.
+- **CI testing:** Synthetic datasets in `data/fixtures/` are used to test data loading, validation, and integration without accessing real respondent records.
 
 ## Representativeness and Limitations
 

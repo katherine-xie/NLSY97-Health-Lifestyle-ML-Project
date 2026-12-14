@@ -1,6 +1,5 @@
 """
 Tests for the loading NLSY97 data (using synthetic fixture data)
-
 """
 
 import importlib.util
@@ -42,7 +41,7 @@ def test_nlsy97_adapter():
 
     # Create simple config for testing purposes
     config = ProjectConfig(
-        path=Path("configs/student.toml"),
+        path=Path("configs/chronic_pain.toml"),
         project={},
         dataset={
             "adapter": "csv",

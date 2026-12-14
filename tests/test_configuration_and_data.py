@@ -1,5 +1,6 @@
-"""Contracts for configuration and bring-your-own-data boundaries."""
+"""Verify project configurations and CSV data validation"""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
@@ -9,60 +10,63 @@ from dsm_project.config import load_config
 from dsm_project.contracts import TaskKind
 from dsm_project.data import load_project_dataset
 
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "data/fixtures"
 
-def test_example_configuration_loads_validated_real_data() -> None:
-    config = load_config("configs/example.toml")
+
+@pytest.fixture
+def synthetic_csv(tmp_path: Path) -> Path:
+    original = pd.read_csv(FIXTURES / "nlsy97_synthetic_fixture.csv")
+    additions = pd.read_csv(FIXTURES / "nlsy97_synthetic_lifestyle_additions.csv")
+    data = original.merge(additions, on="respondent_id", validate="one_to_one")
+
+    path = tmp_path / "synthetic.csv"
+    data.to_csv(path, index=False)
+
+    return path
+
+
+@pytest.mark.parametrize(
+    ("filename", "task"),
+    [
+        ("chronic_pain.toml", TaskKind.CLASSIFICATION),
+        ("occupational_lifestyle.toml", TaskKind.UNSUPERVISED),
+        ("sleep_duration.toml", TaskKind.REGRESSION),
+    ],
+)
+def test_project_configurations(filename, task, synthetic_csv):
+    config = load_config(ROOT / "configs" / filename)
+    config = replace(
+        config, dataset={**config.dataset, "path": str(synthetic_csv)}
+    )
+
     dataset = load_project_dataset(config)
 
-    assert len(dataset.observations) == 178
+    assert len(dataset.observations) == 10
     assert dataset.observations[dataset.identifier].is_unique
-    assert dataset.tasks["regression"].kind is TaskKind.REGRESSION
-    assert dataset.tasks["classification"].kind is TaskKind.CLASSIFICATION
-    assert dataset.tasks["unsupervised"].target_column is None
+    assert dataset.tasks[task.value].kind is task
 
 
-def test_csv_adapter_rejects_a_missing_student_file(tmp_path: Path) -> None:
-    config_file = tmp_path / "configs" / "student.toml"
-    config_file.parent.mkdir()
-    config_file.write_text(
-        """
-[project]
-name = "test"
-intended_user = "test"
-[dataset]
-adapter = "csv"
-name = "test"
-source = "test"
-license = "test"
-path = "data/local/missing.csv"
-observation_unit = "row"
-identifier = "id"
-feature_columns = ["x"]
-[tasks.unsupervised]
-name = "structure"
-metric = "stability"
-[split]
-random_state = 1
-test_fraction = 0.2
-""".strip()
+def test_missing_csv(tmp_path: Path):
+    config = load_config(ROOT / "configs/chronic_pain.toml")
+    config = replace(
+        config, dataset={**config.dataset, "path": str(tmp_path / "missing.csv")}
     )
-    config = load_config(config_file)
 
     with pytest.raises(FileNotFoundError, match="Student data not found"):
         load_project_dataset(config)
 
 
-def test_dataset_validation_detects_duplicate_identifiers() -> None:
-    config = load_config("configs/example.toml")
-    dataset = load_project_dataset(config)
-    observations = dataset.observations.copy()
-    observations.loc[1, dataset.identifier] = observations.loc[0, dataset.identifier]
-    duplicate_dataset = type(dataset)(
-        observations=pd.DataFrame(observations),
-        identifier=dataset.identifier,
-        tasks=dataset.tasks,
-        provenance=dataset.provenance,
+def test_duplicate_identifiers(synthetic_csv: Path):
+    config = load_config(ROOT / "configs/chronic_pain.toml")
+
+    data = pd.read_csv(synthetic_csv)
+    data.loc[1, "respondent_id"] = data.loc[0, "respondent_id"]
+    data.to_csv(synthetic_csv, index=False)
+
+    config = replace(
+        config, dataset={**config.dataset, "path": str(synthetic_csv)}
     )
 
     with pytest.raises(ValueError, match="must be unique"):
-        duplicate_dataset.validate()
+        load_project_dataset(config)

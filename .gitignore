@@ -11,10 +11,7 @@ __pycache__/
 build/
 dist/
 *.egg-info/
-artifacts/*
-!artifacts/README.md
 data/local/*
 !data/local/.gitkeep
-configs/student.toml
 coverage.xml
 htmlcov/
