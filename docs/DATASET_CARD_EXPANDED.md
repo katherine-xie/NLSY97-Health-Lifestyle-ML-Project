@@ -1,6 +1,9 @@
-# Dataset Card — Expanded NLSY97 Lifestyle and Occupation Dataset Used for Notebook 02 and Notebook 03
+# Dataset Card — Expanded NLSY97 Lifestyle and Occupation Dataset
 
-**Note**: This dataset extends the original extract documented in [DATASET_CARD.md](DATASET_CARD.md) to use in Notebook 02, an unsupervised learning investigation of lifestyle patterns among office-oriented workers and workers in physically demanding occupations.
+**Note:** This dataset extends the original extract documented in [DATASET_CARD.md](DATASET_CARD.md) and supports two investigations:
+
+- Notebook 02: Unsupervised exploration of lifestyle patterns across occupational groups
+- Notebook 03: Supervised regression of reported sleep duration using physical activity and lifestyle behaviors
 
 ## Identity and Provenance
 
@@ -27,7 +30,12 @@
 
 ## Observation and Sampling
 
-The observation unit and original cohort are unchanged from the original extract. Notebook 02 focuses on employed Round 17 (2015–2016) respondents with usable occupational and lifestyle information. The analytical sample size and exclusions will be reported during the data preprocessing step in Notebook 02.
+The observation unit and original cohort are unchanged from the original extract.
+
+- Notebook 02 focuses on employed Round 17 (2015–2016) respondents with usable occupational and lifestyle information.
+- Notebook 03 focuses on Round 17 respondents with usable lifestyle and sleep information, regardless of employment status.
+
+Each notebook documents its analytical sample size, eligibility criteria, and exclusions.
 
 ## Schema and Measurement
 
@@ -44,7 +52,7 @@ The expanded extract retains all 23 original columns and adds 7 new lifestyle fi
 
 | Column | Role | What It Represents | Values/Units |
 | --- | --- | --- | --- |
-| `sleep_hours_weeknight_2015` | Clustering feature | Usual sleep on a typical weeknight | Hours per night; observed nonnegative values range from `0` to `24` |
+| `sleep_hours_weeknight_2015` | Clustering feature and regression target | Usual sleep on a typical weeknight | Hours per night; observed nonnegative values range from `0` to `24` |
 
 ### 3. Dietary Habits (2015–2016)
 
@@ -113,9 +121,19 @@ To preserve the intended comparison:
 - Select and evaluate the clustering approach using lifestyle information, then compare cluster membership across the occupational groups. Do not choose the clustering solution merely because it maximizes the desired occupational contrast.
 - If a held-out evaluation is introduced, fit data-dependent preprocessing on the fitting subset only and apply it consistently to the held-out subset.
 
+Notebook 03 is a cross-sectional supervised regression investigation using Round 17 lifestyle information.
+
+- Use reported weeknight sleep duration as the regression target.
+- Exclude respondent identifiers, occupation variables, and later chronic pain outcomes from the predictors.
+- Reserve separate training, validation, and test subsets.
+- Use training data for exploratory analysis and model fitting.
+- Use validation data for model selection and test data for final evaluation.
+
+Because predictors and outcomes are measured during the same survey round, the results do not establish temporal or causal relationships.
+
 ## Data Access and Privacy
 
-The original dataset card's requirements also apply to the expanded extracts. Specifically, keep respondent-level data in the Git-ignored `data/local/` directory and use synthetic fixtures for integration tests (see `src/tests/`)
+The original dataset card's requirements also apply to the expanded extracts. Specifically, keep respondent-level data in the Git-ignored `data/local/` directory and use synthetic fixtures for integration tests (see `tests/`)
 
 ## Representativeness and Limitations
 

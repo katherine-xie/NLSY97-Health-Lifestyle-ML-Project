@@ -1,6 +1,5 @@
 """
 Maps original reference numbers to descriptive names (NLSY97 dataset)
-
 """
 
 # Map original reference numbers to more descriptive names
