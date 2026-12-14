@@ -4,14 +4,12 @@
 
 This project uses public-use data from the National Longitudinal Survey of Youth 1997 (NLSY97), provided by the U.S. Bureau of Labor Statistics.
 
-- [NLS Investigator](https://www.nlsinfo.org/investigator/)
+- [NLS Investigator Tool](https://www.nlsinfo.org/investigator/pages/search) (Used to search for relevant variables and to download the custom data subset)
 - [Official NLS documentation](https://nlsinfo.org/)
-
-Each row represents one original NLSY97 cohort member.
 
 ## Raw Datasets
 
-Two custom NLSY97 extracts are required:
+Two custom NLSY97 datasets are required to run the notebooks:
 
 | Dataset | Extraction Date | Rows | Columns |
 |---|---|---:|---:|
@@ -45,7 +43,7 @@ Create the local data directory:
 mkdir -p data/local
 ```
 
-Save the raw files in `data/local/` using the exact filenames specified above.
+Save the raw files in `data/local/` using the **exact filenames** specified above.
 
 ## Data Preparation
 
