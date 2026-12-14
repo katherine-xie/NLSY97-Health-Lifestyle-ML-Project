@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 KERNEL_NAME = "dsm-project"
-KERNEL_DISPLAY_NAME = "NLSY97 Project"
+KERNEL_DISPLAY_NAME = "NLSY97 Health and Lifestyle ML Project"
 
 
 def main() -> None:
