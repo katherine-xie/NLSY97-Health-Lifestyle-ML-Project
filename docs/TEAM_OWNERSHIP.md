@@ -1,25 +1,25 @@
-# Team ownership and integration
+# Project Ownership
 
-## Participants
+## Author
 
-List GitHub handles only. Do not include student IDs, grades, accommodations,
-or private feedback.
+- GitHub: katherine-xie
 
-## Shared core
+## Responsibilities
 
-Describe decisions, reviews, and integration work owned jointly by the team.
+This is an individual project. The author is responsible for:
 
-## Individual vertical slices
+- Scientific question development
+- Dataset preparation and validation
+- Machine learning implementations
+- Algorithm verification and testing
+- Experimental design and interpretation
+- Documentation and repository maintenance
+- Integration and final review
 
-For each participant, record the user or scientific need, owned interfaces,
-tests, documentation, operations, related issues and pull requests, and
-dependencies on teammates.
+## Development Workflow
 
-## Integration and conflict history
+Project development is documented through GitHub issues,
+branches, commits, and pull requests.
 
-Summarize at least one consequential integration decision. Explain competing
-intentions, evidence used, and the resulting contract.
-
-## Maintenance responsibility
-
-State who investigates defects in each component through final review.
+Changes are self-reviewed and verified through automated
+tests and continuous integration before merging into main.
